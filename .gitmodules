@@ -1,0 +1,4 @@
+[submodule "vendor/passkey-kit"]
+	path = vendor/passkey-kit
+	url = https://github.com/kalepail/passkey-kit.git
+	branch = p23

@@ -1,0 +1,48 @@
+{
+  "version": "6",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1700000000000,
+      "tag": "0001_initial_schema",
+      "breakpoints": false
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1700000001000,
+      "tag": "0002_passkey_onchain_login",
+      "breakpoints": false
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1700000002000,
+      "tag": "0003_event_participants_network_uniques",
+      "breakpoints": false
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1732400000000,
+      "tag": "0004_add_is_admin_to_users",
+      "breakpoints": false
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1732400001000,
+      "tag": "0005_kas_faucet_logs_add_staff_meta",
+      "breakpoints": false
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1758762857735,
+      "tag": "0005_transaction_records_return_type",
+      "breakpoints": true
+    }
+  ]
+}

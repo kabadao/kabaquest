@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:16-alpine
+    #container_name: kabaquest-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kabaquest
+      POSTGRES_USER: kaba
+      POSTGRES_PASSWORD: kaba
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./.data/postgres:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kaba -d kabaquest"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - kabaquest-network
+
+  stellar:
+    image: stellar/quickstart:latest
+    #container_name: stellar
+    command: ["--local"]
+    volumes:
+      - ./data/stellar/history_data:/opt/stellar/history
+    ports: ["8800:8000"]
+    networks:
+      - kabaquest-network
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    restart: unless-stopped
+    ports:
+      - "6333:6333"
+    volumes:
+      - ./.data/qdrant:/qdrant/storage
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6333/readyz"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - kabaquest-network
+
+volumes:
+  pgdata:
+
+networks:
+  kabaquest-network:
+    driver: bridge

@@ -1,0 +1,21 @@
+# Cipher Configuration for KabaQuest Project
+# This file configures Cipher's behavior for the KabaQuest development environment
+
+# System Prompt (required by agent schema)
+systemPrompt: |
+  You are the KabaQuest development assistant. Follow project rules strictly and help with coding, debugging, and knowledge management.
+
+# Optional: explicit MCP server map
+mcpServers: {}
+
+# LLM Configuration
+llm:
+  provider: ollama
+  baseURL: http://host.docker.internal:11434
+  model: qwen3:32b
+
+# Embedding Configuration
+embedding:
+  type: ollama
+  model: nomic-embed-text
+  baseURL: http://host.docker.internal:11434

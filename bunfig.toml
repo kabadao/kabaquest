@@ -1,0 +1,7 @@
+[workspace]
+members = [
+  "shared/passkey-bindings/*"
+]
+
+[install]
+peer-dependencies = "skip"

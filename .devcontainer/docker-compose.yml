@@ -1,0 +1,13 @@
+services:
+  dev:
+    image: mcr.microsoft.com/devcontainers/base:ubuntu-22.04
+    #container_name: kabaquest-dev
+    command: ["sleep", "infinity"]
+    networks:
+      - kabaquest-network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+networks:
+  kabaquest-network:
+    driver: bridge
