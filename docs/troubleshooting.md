@@ -8,7 +8,11 @@
   - 再試行: `NotAllowedError`/`InvalidStateError`/`unauthorized` の場合は、再認証 → 再署名ルートへ誘導。
 
 - 症状: 登録/認証が `rpId/origin` 不一致で失敗
+
   - 対処: `PASSKEY_RP_ID` と `PASSKEY_ORIGIN`（サーバ）、`VITE_PASSKEY_RP_ID`（クライアント）を見直す。サブドメイン跨ぎに注意。
+
+- 症状: iPhone で KAS 返却時に Face ID プロンプトが表示されず、QR コードスキャンやセキュリティキーの選択肢のみ表示される
+  - 対処: `VITE_PASSKEY_RP_ID`を設定し、サーバの`PASSKEY_RP_ID`と一致させる。`client/src/lib/passkeyWallet.ts`の`connectWallet`と`sign`メソッドに`rpId`が明示的に渡されるように実装済み。
 
 #### Soroban RPC / KAS
 

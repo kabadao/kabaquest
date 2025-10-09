@@ -30,6 +30,7 @@
 #### クロスカット
 
 - **環境変数**: `.env.example` を単一情報源。Passkey（`PASSKEY_RP_ID`/`PASSKEY_ORIGIN`）とクライアント（`VITE_PASSKEY_RP_ID`）は一致させる。
+  - `VITE_PASSKEY_RP_ID`: iPhone での Face ID プロンプト表示に必要。未設定時は`window.location.hostname`が使用される。
 - **Secrets**: `.env` のみ。`KAS_CALLER_SECRET`, `PASSKEY_FACTORY_DEPLOYER_SECRET` などはコミット禁止。
 - **ログ/品質**: `bun run check` / `bun run build`。コントラクトは `cargo test`。過大ログは `SERVER_LOG_MAX_LENGTH` で制御。
 
