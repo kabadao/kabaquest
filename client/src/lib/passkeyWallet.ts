@@ -10,7 +10,16 @@ const NETWORK_PASSPHRASE =
   import.meta.env.VITE_STELLAR_NETWORK_PASSPHRASE ?? 'Test SDF Network ; September 2015';
 const WALLET_WASM_HASH = import.meta.env.VITE_PASSKEY_WALLET_WASM_HASH ?? '';
 const DEFAULT_SPONSOR_ADDRESS = (import.meta.env.VITE_KAS_SPONSOR_ADDRESS ?? '').trim();
-const RP_ID = import.meta.env.VITE_PASSKEY_RP_ID ?? window.location.hostname;
+// 一時的な対応：デプロイ環境のドメインをハードコード
+const RP_ID = import.meta.env.VITE_PASSKEY_RP_ID ?? 
+  (window.location.hostname === 'yourdomain.com' ? 'yourdomain.com' : window.location.hostname);
+
+// デバッグ用ログ（本番環境では削除予定）
+if (typeof window !== 'undefined') {
+  console.log('PasskeyWallet RP_ID:', RP_ID);
+  console.log('VITE_PASSKEY_RP_ID:', import.meta.env.VITE_PASSKEY_RP_ID);
+  console.log('window.location.hostname:', window.location.hostname);
+}
 
 export function isPasskeyWalletConfigured(): boolean {
   return Boolean(WALLET_WASM_HASH && WALLET_WASM_HASH !== '');
