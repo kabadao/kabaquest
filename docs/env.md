@@ -10,6 +10,9 @@
 （クライアント）
 
 - `VITE_PASSKEY_RP_ID`: 署名時に明示する rpId（サーバの `PASSKEY_RP_ID` と一致推奨）
+  - iPhone での Face ID プロンプト表示に必要
+  - 未設定時は `window.location.hostname` が使用される
+  - サブドメイン跨ぎの場合は明示的に設定が必要
 
 #### KAS / トークン返却
 

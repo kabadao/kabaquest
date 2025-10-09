@@ -10,6 +10,7 @@ const NETWORK_PASSPHRASE =
   import.meta.env.VITE_STELLAR_NETWORK_PASSPHRASE ?? 'Test SDF Network ; September 2015';
 const WALLET_WASM_HASH = import.meta.env.VITE_PASSKEY_WALLET_WASM_HASH ?? '';
 const DEFAULT_SPONSOR_ADDRESS = (import.meta.env.VITE_KAS_SPONSOR_ADDRESS ?? '').trim();
+const RP_ID = import.meta.env.VITE_PASSKEY_RP_ID ?? window.location.hostname;
 
 export function isPasskeyWalletConfigured(): boolean {
   return Boolean(WALLET_WASM_HASH && WALLET_WASM_HASH !== '');
@@ -41,6 +42,7 @@ async function ensureWalletConnected(params: { credentialId: string; walletContr
 
   await account.connectWallet({
     keyId: params.credentialId,
+    rpId: RP_ID,
     getContractId: async () => params.walletContractId,
   });
   connectedWalletId = params.walletContractId;
@@ -113,7 +115,7 @@ export async function buildSignedInvocation(params: {
     { simulate: true },
   );
 
-  await account.sign(assembled, { keyId: params.credentialId });
+  await account.sign(assembled, { keyId: params.credentialId, rpId: RP_ID });
   const serialized = assembled.toJSON();
   const payload = typeof serialized === 'string' ? JSON.parse(serialized) : serialized;
   if (!payload || typeof payload.tx !== 'string') {
